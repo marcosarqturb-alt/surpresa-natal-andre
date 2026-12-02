@@ -1,0 +1,82 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Uma surpresa de Natal ❤️</title>
+<style>
+body {
+  background: #f4e7d5;
+  color: #55382e;
+  font-family: Georgia, serif;
+  text-align: center;
+  padding: 25px;
+}
+.card {
+  max-width: 480px;
+  margin: 30px auto;
+  padding: 30px 22px;
+  background: #fffaf0;
+  border: 2px solid #b88c66;
+  border-radius: 18px;
+  box-shadow: 0 8px 25px #0002;
+}
+h1 { color: #922d39; font-weight: normal; }
+button {
+  background: #922d39;
+  color: white;
+  border: 0;
+  padding: 15px 22px;
+  border-radius: 30px;
+  font-size: 16px;
+}
+#mensagem { display: none; text-align: left; line-height: 1.8; }
+.frase {
+  opacity: 0;
+  transform: translateY(10px);
+  transition: 1s;
+  margin-bottom: 16px;
+}
+.frase.visivel { opacity: 1; transform: translateY(0); }
+</style>
+</head>
+<body>
+<div class="card">
+  <div style="font-size:28px">🎄 ✨ 🎄</div>
+  <h1>Uma surpresa de Natal</h1>
+
+  <p>Essa música chegou até mim por você. Talvez você nem imagine, mas ela ficou guardada de um jeito especial.</p>
+
+  <button onclick="abrir()">Ouvir e abrir minha mensagem ❤️</button>
+
+  <p style="font-size:12px">Depois de abrir o Spotify, volte para esta página.</p>
+
+  <div id="mensagem">
+    <p class="frase">🎄 Oi, Andre!</p>
+    <p class="frase">Se você chegou até aqui, tenho duas notícias:</p>
+    <p class="frase">A primeira: você deveria ter esperado até o dia 25!</p>
+    <p class="frase">A segunda: eu sabia que você não ia resistir e provavelmente está dando risada agora. 😂</p>
+    <p class="frase">Meu desejo para você neste Natal é que nunca faltem paz, saúde, alegria e pessoas que tornem seus dias mais leves.</p>
+    <p class="frase">Que você continue encontrando beleza nas pequenas coisas… até mesmo em um simples pôr do sol.</p>
+    <p class="frase">Feliz Natal! ❤️</p>
+    <p class="frase" style="text-align:right">Com carinho!</p>
+  </div>
+</div>
+
+<script>
+function abrir() {
+  window.open(
+    "https://open.spotify.com/search/Ainda%20Bem%20Marisa%20Monte",
+    "_blank"
+  );
+
+  document.getElementById("mensagem").style.display = "block";
+
+  document.querySelectorAll(".frase").forEach((frase, i) => {
+    setTimeout(() => frase.classList.add("visivel"), 700 + i * 1800);
+  });
+}
+</script>
+</body>
+</html>
